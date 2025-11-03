@@ -9,17 +9,17 @@ const request = axios.create({
     Accept: "application/json",
     "Content-Type": "application/json",
     Authorization: `Bearer ${import.meta.env.VITE_REQUEST_TOKEN || ""}`, // API key
-    "x-user-token": Cookies.get("token") || "", // ✅ Lấy từ cookie
+    "x-user-token": import.meta.env.VITE_REQUEST_X_USER_TOKEN || Cookies.get("token") || "", // ✅ Lấy từ env hoặc cookie
   },
 });
 
 // Thêm interceptor để cập nhật token mỗi lần gọi request
-// request.interceptors.request.use((config) => {
-//   const userToken = Cookies.get("token");
-//   if (userToken) {
-//     config.headers["x-user-token"] = userToken;
-//   }
-//   return config;
-// });
+request.interceptors.request.use((config) => {
+  const userToken = import.meta.env.VITE_REQUEST_X_USER_TOKEN || Cookies.get("token");
+  if (userToken && config.headers) {
+    config.headers["x-user-token"] = userToken;
+  }
+  return config;
+});
 
 export default request;

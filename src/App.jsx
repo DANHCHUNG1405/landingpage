@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import LandingList from './pages/LandingList'
 import LandingPage from './pages/LandingPage'
-import './App.css'
+import NotFound from './pages/NotFound'
+import ErrorBoundary from './components/ErrorBoundary'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <LandingPage />
-    </>
+    <ErrorBoundary>
+      <Router>
+        <Routes>
+          <Route path="/" element={<LandingList />} />
+          <Route path="/landing/:id" element={<LandingPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Router>
+    </ErrorBoundary>
   )
 }
 
